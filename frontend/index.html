@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiJyoti AI | Smart Farming</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="#home" class="brand">
+        <img src="assets/logo.webp.png" alt="KrishiJyoti AI">
+    </a>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+    <nav id="navigation">
+        <a href="#home" data-i18n="home">Home</a>
+        <a href="#dashboard" data-i18n="dashboard">Dashboard</a>
+        <a href="#soil" data-i18n="soil">Soil</a>
+        <a href="#recommend" data-i18n="recommend">AI Crops</a>
+        <a href="#weather" data-i18n="weather">Weather</a>
+        <a href="#market" data-i18n="market">Market</a>
+
+        <select id="languageSelect" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="bn">বাংলা</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+    </nav>
+</header>
+
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">ROOTED IN TRADITION • POWERED BY AI</p>
+
+        <h1>
+            Grow Smarter,<br>
+            <span>Harvest Better.</span>
+        </h1>
+
+        <p data-i18n="heroText">
+            Empowering Indian farmers with Artificial Intelligence
+            for smarter crop selection and a brighter future.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#dashboard" class="primary-btn" data-i18n="explore">
+                Explore Dashboard →
+            </a>
+            <a href="#about" class="secondary-btn">Learn More</a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="about section" id="about">
+    <img class="about-image"
+         src="assets/farming.webp.jpeg"
+         alt="Traditional Indian farming">
+
+    <div>
+        <small>OUR VISION</small>
+        <h2>Tradition in our roots.<br>
+            <span>Intelligence in our tools.</span>
+        </h2>
+        <p>
+            KrishiJyoti AI combines traditional Indian farming
+            values with Artificial Intelligence to help farmers
+            make informed agricultural decisions.
+        </p>
+    </div>
+</section>
+
+
+<!-- FARMER DASHBOARD -->
+<section class="section dashboard" id="dashboard">
+
+    <div class="section-heading">
+        <small>YOUR FARMING OVERVIEW</small>
+        <h2 data-i18n="dashboardTitle">Farmer Dashboard</h2>
+        <p>Welcome to your smart farming assistant.</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <a href="#soil" class="dash-card">
+            <div class="dash-icon">🌱</div>
+            <h3>Soil Information</h3>
+            <p>Enter soil nutrients and pH details.</p>
+            <span>Explore →</span>
+        </a>
+
+        <a href="#recommend" class="dash-card">
+            <div class="dash-icon">🤖</div>
+            <h3>AI Crop Recommendation</h3>
+            <p>Find suitable crops for your field.</p>
+            <span>Explore →</span>
+        </a>
+
+        <a href="#weather" class="dash-card">
+            <div class="dash-icon">🌦️</div>
+            <h3>Weather Dashboard</h3>
+            <p>Check temperature and rainfall.</p>
+            <span>Explore →</span>
+        </a>
+
+        <a href="#market" class="dash-card">
+            <div class="dash-icon">📈</div>
+            <h3>Market Price</h3>
+            <p>Explore crop prices and markets.</p>
+            <span>Explore →</span>
+        </a>
+
+    </div>
+
+    <div class="overview-panel">
+        <h3>Your Farming Information</h3>
+
+        <div class="overview-grid">
+            <div>
+                <small>Soil Status</small>
+                <h3 id="soilStatus">Not entered</h3>
+            </div>
+
+            <div>
+                <small>Last Recommendation</small>
+                <h3 id="lastCrop">Not available</h3>
+            </div>
+
+            <div>
+                <small>Selected Language</small>
+                <h3 id="currentLanguage">English</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- SOIL INFORMATION -->
+<section class="section soil-section" id="soil">
+
+    <div class="section-heading">
+        <small>KNOW YOUR LAND</small>
+        <h2 data-i18n="soilTitle">Soil Information</h2>
+        <p>Enter the nutrient values of your agricultural soil.</p>
+    </div>
+
+    <form id="soilForm" class="data-form">
+
+        <div class="form-grid">
+
+            <label>Nitrogen (N)
+                <input type="number" id="soilN" min="0" max="200"
+                       placeholder="Example: 90" required>
+            </label>
+
+            <label>Phosphorus (P)
+                <input type="number" id="soilP" min="0" max="200"
+                       placeholder="Example: 42" required>
+            </label>
+
+            <label>Potassium (K)
+                <input type="number" id="soilK" min="0" max="300"
+                       placeholder="Example: 43" required>
+            </label>
+
+            <label>Soil pH
+                <input type="number" id="soilPH" min="0" max="14"
+                       step="any" placeholder="Example: 6.5" required>
+            </label>
+
+            <label>Soil Type
+                <select id="soilType">
+                    <option value="Alluvial">Alluvial Soil</option>
+                    <option value="Black">Black Soil</option>
+                    <option value="Red">Red Soil</option>
+                    <option value="Laterite">Laterite Soil</option>
+                    <option value="Sandy">Sandy Soil</option>
+                    <option value="Clay">Clay Soil</option>
+                </select>
+            </label>
+
+            <label>Land Area
+                <input type="number" id="landArea"
+                       min="0" step="any" placeholder="Area in acres">
+            </label>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Save Soil Information →
+        </button>
+
+        <p id="soilMessage" class="message"></p>
+    </form>
+</section>
+
+
+<!-- AI RECOMMENDATION -->
+<section class="section recommend-section" id="recommend">
+
+    <div class="section-heading">
+        <small>ARTIFICIAL INTELLIGENCE</small>
+        <h2 data-i18n="recommendTitle">AI Crop Recommendation</h2>
+        <p>Provide your field and climate information to get crop suggestions.</p>
+    </div>
+
+    <form id="cropForm" class="data-form">
+
+        <div class="form-grid">
+
+            <label>Nitrogen (N)
+                <input type="number" name="n" required>
+            </label>
+
+            <label>Phosphorus (P)
+                <input type="number" name="p" required>
+            </label>
+
+            <label>Potassium (K)
+                <input type="number" name="k" required>
+            </label>
+
+            <label>Temperature (°C)
+                <input type="number" name="temperature"
+                       step="any" required>
+            </label>
+
+            <label>Humidity (%)
+                <input type="number" name="humidity"
+                       step="any" min="0" max="100" required>
+            </label>
+
+            <label>Soil pH
+                <input type="number" name="ph"
+                       step="any" min="0" max="14" required>
+            </label>
+
+            <label class="full">Rainfall (mm)
+                <input type="number" name="rainfall"
+                       step="any" min="0" required>
+            </label>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Get AI Crop Recommendation →
+        </button>
+
+        <div id="result" class="result-panel" aria-live="polite"></div>
+    </form>
+</section>
+
+
+<!-- WEATHER DASHBOARD -->
+<section class="section weather-section" id="weather">
+
+    <div class="section-heading">
+        <small>WEATHER MONITORING</small>
+        <h2 data-i18n="weatherTitle">Weather Dashboard</h2>
+        <p>Weather information for better agricultural planning.</p>
+    </div>
+
+    <div class="weather-search">
+        <input type="text" id="weatherCity"
+               placeholder="Enter your city or village"
+               value="Asansol">
+        <button id="weatherBtn" class="submit-btn">
+            Check Weather
+        </button>
+    </div>
+
+    <div class="weather-grid">
+
+        <div class="weather-card">
+            <span>🌡️</span>
+            <small>Temperature</small>
+            <h2 id="temperatureValue">-- °C</h2>
+        </div>
+
+        <div class="weather-card">
+            <span>💧</span>
+            <small>Humidity</small>
+            <h2 id="humidityValue">-- %</h2>
+        </div>
+
+        <div class="weather-card">
+            <span>🌧️</span>
+            <small>Rainfall</small>
+            <h2 id="rainfallValue">-- mm</h2>
+        </div>
+
+        <div class="weather-card">
+            <span>💨</span>
+            <small>Wind Speed</small>
+            <h2 id="windValue">-- km/h</h2>
+        </div>
+
+    </div>
+
+    <p id="weatherMessage" class="message">
+        Connect a weather API to display live weather information.
+    </p>
+</section>
+
+
+<!-- MARKET PRICE DASHBOARD -->
+<section class="section market-section" id="market">
+
+    <div class="section-heading">
+        <small>AGRICULTURAL MARKET</small>
+        <h2 data-i18n="marketTitle">Market Price Dashboard</h2>
+        <p>Explore crop prices to make informed selling decisions.</p>
+    </div>
+
+    <div class="market-filter">
+        <input type="text" id="marketSearch"
+               placeholder="Search crop name...">
+
+        <select id="marketState">
+            <option value="">All States</option>
+            <option value="West Bengal">West Bengal</option>
+            <option value="Bihar">Bihar</option>
+            <option value="Odisha">Odisha</option>
+            <option value="Jharkhand">Jharkhand</option>
+        </select>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="market-table">
+          <thead>
+    <tr>
+        <th>Crop</th>
+        <th>Market</th>
+        <th>State</th>
+        <th>Price (₹/quintal)</th>
+        <th>Arrival Date</th>
+    </tr>
+</thead>
+
+            <tbody id="marketBody">
+                <tr>
+                    <td colspan="5">
+                        Connect a market-price data source to display
+                        current prices.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="message">
+        Market prices must be retrieved from a verified live data source.
+        Do not use sample prices for actual selling decisions.
+    </p>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <img src="assets/logo.webp.png" alt="KrishiJyoti AI Logo">
+    <h2>KrishiJyoti AI</h2>
+    <p>Smart Farming, Brighter Future</p>
+    <p>Rooted in Tradition. Growing with Technology.</p>
+    <small>© 2026 KrishiJyoti AI | Hackathon Project</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
